@@ -11,6 +11,7 @@ Locations = {
     "gitconfig": "~/.gitconfig",
     "tmux.conf": "~/.tmux.conf",
     "vimrc": "~/.vimrc",
+    "init.lua": "~/.config/nvim/init.lua",
 }
 
 def parse():
