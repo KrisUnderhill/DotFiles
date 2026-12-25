@@ -1,0 +1,7 @@
+#[user]
+#	name = <name>
+#	email = <email>
+#[core]
+#	editor = gvim -v
+[init]
+	defaultBranch = main
