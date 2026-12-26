@@ -12,6 +12,7 @@ Locations = {
     "tmux.conf": "~/.tmux.conf",
     "vimrc": "~/.vimrc",
     "init.lua": "~/.config/nvim/init.lua",
+    "basic-nvim": "~/.config/nvim-basic/init.lua",
 }
 
 def parse():
@@ -32,6 +33,10 @@ def parse():
                        "--patch",
                        action="store_true",
                        help="Distribute all dotfiles to their install locations")
+    group.add_argument("--diff",
+                       action="store_true",
+                       help="Compare files")
+
     return parser.parse_args()
 
 def collect():
@@ -75,6 +80,21 @@ def patch():
             with open(Path("patches", (file + ".patch")), "wb") as patch:
                 patch.write(ret.stdout)
 
+def diff():
+    for file, path in Locations.items():
+        print(file, path)
+        f = Path(path).expanduser()
+        patch = Path("patches", (file + ".patch"))
+        if patch.exists():
+            with tempfile.TemporaryDirectory() as td:
+                tf = Path(td, file)
+                shutil.copy(file, tf)
+                ret = subprocess.run(["patch", tf, patch], capture_output=True)
+                ret.check_returncode()
+                subprocess.run(["diff", f, tf])
+        else:
+            subprocess.run(["diff", f, file])
+
 def main():
     mode = parse()
     if mode.collect:
@@ -83,6 +103,8 @@ def main():
         distribute()
     elif mode.patch:
         patch()
+    elif mode.diff:
+        diff()
 
 if __name__ == "__main__":
     main()

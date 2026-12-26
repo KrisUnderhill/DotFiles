@@ -88,8 +88,6 @@ end
 -- ============================================================
 do
   -- [[ Basic Keymaps ]]
-  -- Clear highlights on search when pressing <Esc> in normal mode
-  --  See `:help hlsearch`
   vim.keymap.set('i', 'jk', '<Esc>')
 
   -- Diagnostic Config & Keymaps
