@@ -80,6 +80,12 @@ do
   -- instead raise a dialog asking if you wish to save the current file(s)
   -- See `:help 'confirm'`
   vim.o.confirm = true
+
+  -- Set default to not wrapping lines
+  vim.o.wrap=false
+
+  -- Set default to no modeline
+  vim.o.modeline=false
 end
 
 -- ============================================================
@@ -455,6 +461,23 @@ do
 
   -- Shortcut for searching your Neovim configuration files
   vim.keymap.set('n', '<leader>sn', function() builtin.find_files { cwd = vim.fn.stdpath 'config', follow = true } end, { desc = '[S]earch [N]eovim files' })
+
+  --[[ File Browser (nvim-tree) ]]
+  vim.pack.add { gh 'nvim-tree/nvim-tree.lua' }
+  -- disable netrw at the very start of your init.lua
+  vim.g.loaded_netrw = 1
+  vim.g.loaded_netrwPlugin = 1
+
+  require("nvim-tree").setup({
+    disable_netrw=true,
+    filters = {
+      dotfiles = false,
+      git_ignored = false,
+    }
+  })
+
+  vim.api.nvim_create_user_command('Ve', function() require('nvim-tree.api').tree.toggle() end, { desc= 'Open Nvim-tree window'})
+  vim.keymap.set({'n', 'x'}, '<leader>e', function() require('nvim-tree.api').tree.toggle() end, {desc = 'Toggle Nvim-Tree window' })
 end
 
 -- ============================================================
@@ -823,6 +846,3 @@ do
     end,
   })
 end
-
--- The line beneath this is called `modeline`. See `:help modeline`
--- vim: ts=2 sts=2 sw=2 et
