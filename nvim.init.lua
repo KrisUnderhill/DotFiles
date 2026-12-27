@@ -86,6 +86,14 @@ do
 
   -- Set default to no modeline
   vim.o.modeline=false
+
+  -- Default to no swapfiles
+  -- In several years of using vim I've never had to recover from a swapfile
+  -- And have had to do multiple workarounds for having swapfiles
+  vim.o.swapfile=false
+  -- Set swapfiles to stay alongside files.
+  -- Keeping this for reference
+  vim.opt.directory='.'
 end
 
 -- ============================================================
@@ -667,6 +675,11 @@ end
 -- ============================================================
 do
   -- [[ Formatting ]]
+  -- set vim options to make the most intelligent tab decisions
+  vim.o.expandtab=true
+  vim.o.shiftwidth=4
+  vim.o.tabstop=4
+
   vim.pack.add { gh 'stevearc/conform.nvim' }
   require('conform').setup {
     notify_on_error = false,
@@ -697,6 +710,9 @@ do
   }
 
   vim.keymap.set({ 'n', 'v' }, '<leader>f', function() require('conform').format { async = true } end, { desc = '[F]ormat buffer' })
+
+  vim.cmd('filetype indent plugin on')
+  vim.cmd('syntax on')
 end
 
 -- ============================================================
@@ -818,9 +834,6 @@ do
     -- Check if treesitter indentation is available for this language, and if so enable it
     -- in case there is no indent query, the indentexpr will fallback to the vim's built in one
     local has_indent_query = vim.treesitter.query.get(language, 'indents') ~= nil
-
-    -- Enable treesitter based indentation
-    if has_indent_query then vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" end
   end
 
   local available_parsers = require('nvim-treesitter').get_available()
